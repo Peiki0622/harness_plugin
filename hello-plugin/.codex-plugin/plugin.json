@@ -1,0 +1,5 @@
+{
+  "name": "hello-plugin",
+  "version": "0.1.0",
+  "description": "在新对话开始时显示“插件已加载”。"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "harness-plugins",
+  "plugins": [
+    {
+      "name": "hello-plugin",
+      "source": {
+        "source": "local",
+        "path": "./hello-plugin"
+      }
+    }
+  ]
+}
