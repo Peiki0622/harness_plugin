@@ -1,0 +1,10 @@
+{
+  ".": "逐拍执行示例工程",
+  "model": "硬件计算模型",
+  "model/execution": "模拟硬件逐拍执行",
+  "model/execution/scheduler.py": "决定每一拍执行哪条指令",
+  "model/execution/reference.py": "计算参考结果，供测试对照",
+  "model/execution/fixtures": "存放测试样例",
+  "model/execution/fixtures/expected.json": "保存期望输出",
+  "model/vectors": "存放输入向量"
+}

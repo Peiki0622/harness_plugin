@@ -1,0 +1,21 @@
+{
+  "name": "directory-role-manager",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": { "./gui-experimental": "./dist/gui-experimental.cjs" },
+  "files": ["dist", "example"],
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite build --watch",
+    "test": "node --experimental-strip-types --test test/tree.test.mjs"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.4.2",
+    "@opencode/client": "2.4.2",
+    "solid-js": "1.9.17",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vite-plugin-solid": "2.11.10"
+  }
+}
