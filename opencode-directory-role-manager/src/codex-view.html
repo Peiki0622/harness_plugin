@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>目录说明</title>
+<style>
+  :root { color-scheme:light dark; font:15px/1.6 "Inter",system-ui,sans-serif; }
+  body { max-width:54rem; margin:2rem auto; padding:0 1rem; color:CanvasText; background:Canvas; }
+  h1 { font-size:1.25rem; margin-bottom:1rem; }
+  #folders, #tip { font:14px/1.7 "IBM Plex Mono",ui-monospace,monospace; }
+  summary { cursor:pointer; width:fit-content; padding:2px 5px; }
+  summary:hover, summary:focus-visible { background:color-mix(in srgb,CanvasText 10%,Canvas); }
+  details>div { margin-left:.65rem; padding-left:1rem; border-left:1px solid color-mix(in srgb,CanvasText 22%,Canvas); }
+  #tip { box-sizing:border-box; position:fixed; margin:0; max-width:calc(100vw - 16px); max-height:60vh; overflow:auto;
+    white-space:pre-wrap; overflow-wrap:anywhere; padding:10px 14px; border-radius:6px; background:Canvas;
+    border:1px solid color-mix(in srgb,CanvasText 24%,Canvas); box-shadow:0 3px 14px #0002; }
+  #tip span { margin-inline-start:.65em; } .added{color:light-dark(#21653f,#90d5a7)} .modified{color:light-dark(#89560d,#e8bd74)} .deleted{color:light-dark(#a33938,#f0a6a2)}
+</style>
+<h1>目录说明</h1>
+<nav id="folders" aria-label="项目文件树"></nav>
+<div id="tip" role="tooltip" hidden></div>
+<script type="module">
+  const folders = document.querySelector("#folders"), tip = document.querySelector("#tip")
+  async function read(route, dir) {
+    const response = await fetch("/" + route + "?" + new URLSearchParams({dir}))
+    if (!response.ok) throw new Error(await response.text())
+    return response.json()
+  }
+  let timer, active
+  function close() { clearTimeout(timer); active = undefined; tip.hidden = true }
+  function enter(label, path) {
+    close()
+    const request = active = {}
+    timer = setTimeout(async () => {
+      let rows
+      try { rows = await read("tree", path) } catch (error) { rows = [{text:error.message}] }
+      if (active !== request) return
+      tip.replaceChildren(...rows.map(row => {
+        const line = document.createElement("div")
+        line.textContent = row.text
+        if (row.note) {
+          const note = document.createElement("span")
+          note.textContent = row.note
+          note.className = row.status || ""
+          line.append(note)
+        }
+        return line
+      }))
+      tip.hidden = false
+      const box = label.getBoundingClientRect()
+      const right = box.right + tip.offsetWidth < innerWidth - 8
+      tip.style.left = (right ? box.right : 8) + "px"
+      tip.style.top = Math.max(8, Math.min(right ? box.top : box.bottom, innerHeight - tip.offsetHeight - 8)) + "px"
+    }, 300)
+  }
+  function folder(entry, initialChildren) {
+    const item = document.createElement("details"), label = document.createElement("summary")
+    const contents = document.createElement("div")
+    label.textContent = entry.name + "/"
+    label.onpointerenter = label.onfocus = () => enter(label, entry.path)
+    label.onpointerleave = event => { if (!tip.contains(event.relatedTarget)) close() }
+    label.onblur = close
+    item.append(label, contents)
+    item.ontoggle = async () => {
+      if (!item.open) return
+      try {
+        const children = initialChildren ?? (await read("list", entry.path)).children
+        initialChildren = undefined
+        contents.replaceChildren(...children.map(child => {
+          if (child.directory) return folder(child)
+          const leaf = document.createElement("div")
+          leaf.textContent = child.name
+          return leaf
+        }))
+      } catch (error) { contents.textContent = error.message }
+    }
+    item.open = Boolean(initialChildren)
+    return item
+  }
+  tip.onpointerleave = close
+  window.addEventListener("scroll", close)
+  document.onkeydown = event => { if (event.key === "Escape") close() }
+  try {
+    const {parent, children} = await read("list", new URL(location.href).searchParams.get("dir") ?? ".")
+    folders.append(folder(parent, children))
+  } catch (error) { folders.textContent = error.message }
+</script>
+</html>

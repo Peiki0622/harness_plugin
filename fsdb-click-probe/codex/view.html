@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<title>FSDB 波形</title>
+<style>body{font:14px system-ui;margin:1rem}output{font:13px monospace;overflow-wrap:anywhere}img{display:block;width:100%;max-width:760px;margin-top:12px}img[hidden]{display:none}</style>
+<output>正在读取 clk…</output><img hidden alt="probe.clk 波形">
+<script>
+const output = document.querySelector("output")
+const send = message => parent.postMessage({jsonrpc: "2.0", ...message}, "*")
+window.addEventListener("message", ({source, data}) => {
+  if (source !== parent || data?.jsonrpc !== "2.0") return
+  if (data.id === 1 && data.result) send({method: "ui/notifications/initialized", params: {}})
+  if (data.method === "ui/notifications/tool-input")
+    send({id: 2, method: "tools/call", params: {name: "fsdb_clk", arguments: {}}})
+  if (data.id === 2) {
+    const clock = data.result?.structuredContent
+    output.textContent = clock?.path ?? data.result?.content?.[0]?.text ?? data.error?.message
+    const img = document.querySelector("img")
+    img.hidden = !clock
+    if (clock) img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(clock.svg)
+  }
+})
+send({id: 1, method: "ui/initialize", params: {
+  protocolVersion: "2026-01-26", appInfo: {name: "fsdb-click-probe", version: "0.2.0"}, appCapabilities: {}
+}})
+</script></html>

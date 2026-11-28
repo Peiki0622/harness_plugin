@@ -1,7 +1,8 @@
 import { MenuItem, Panel, Plugin, Style, type PanelProps } from "@opencode/plugin/gui"
 import { createMemo, createResource, createSignal, ErrorBoundary, For, onCleanup, Show, Suspense } from "solid-js"
 import { Portal } from "solid-js/web"
-import { workspace, type Entry, type PreviewRow } from "./tree"
+import { workspace } from "./tree"
+import type { Entry, PreviewRow } from "./preview"
 
 type Tree = ReturnType<typeof workspace>
 type Hover = { entry: Entry; row: HTMLElement }

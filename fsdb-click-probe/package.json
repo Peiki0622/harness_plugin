@@ -1,0 +1,6 @@
+{
+  "name": "fsdb-click-probe",
+  "version": "0.2.0",
+  "private": true,
+  "exports": { "./gui-experimental": "./gui-experimental.cjs", "./server": "./server.mjs" }
+}

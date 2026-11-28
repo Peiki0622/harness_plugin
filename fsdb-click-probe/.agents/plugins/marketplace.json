@@ -1,0 +1,6 @@
+{
+  "name": "fsdb-probe",
+  "plugins": [
+    { "name": "fsdb-click-probe", "source": { "source": "local", "path": "./codex" } }
+  ]
+}

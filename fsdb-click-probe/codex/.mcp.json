@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "fsdb_preview": { "command": "sh", "args": ["run", "server.py"], "cwd": "." }
+  }
+}

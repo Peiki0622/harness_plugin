@@ -1,0 +1,6 @@
+{
+  "name": "fsdb-click-probe",
+  "version": "0.2.0",
+  "description": "用 wave-mcp 在 FSDB 文件预览区显示 probe.clk 波形。",
+  "mcpServers": "./.mcp.json"
+}

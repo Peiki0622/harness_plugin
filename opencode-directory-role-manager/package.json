@@ -1,18 +1,20 @@
 {
   "name": "directory-role-manager",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "exports": { "./gui-experimental": "./dist/gui-experimental.cjs" },
-  "files": ["dist", "example"],
+  "files": ["dist", "example", "codex"],
   "scripts": {
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && esbuild src/codex.ts --bundle --platform=node --format=esm --loader:.html=text --outfile=codex/dist/codex.mjs",
     "dev": "vite build --watch",
-    "test": "node --experimental-strip-types --test test/tree.test.mjs"
+    "test": "node --experimental-strip-types --test test/*.test.mjs"
   },
   "devDependencies": {
     "@opencode/plugin": "2.4.2",
     "@opencode/client": "2.4.2",
+    "@types/node": "26.6.11",
+    "esbuild": "0.28.2",
     "solid-js": "1.9.17",
     "typescript": "5.9.3",
     "vite": "7.3.7",

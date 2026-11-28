@@ -1,0 +1,6 @@
+{
+  "name": "directory-role-manager",
+  "version": "0.3.0",
+  "description": "在当前项目里查看两层文件树、每个文件的用途和 Git 变动。",
+  "skills": "./skills/"
+}
