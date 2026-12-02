@@ -13,6 +13,7 @@ Each plugin lives in its own folder and has its own detailed README. The per-plu
 | [hello-plugin](hello-plugin/README.md) | 0.1.0 | A minimal template. It shows a "plugin loaded" message. Copy it to start a new plugin. | OpenCode TUI, OpenCode Desktop, Codex |
 | [directory-role-manager](opencode-directory-role-manager/README.md) (Directory Roles) | 0.3.0 | Shows a two-level file tree. Each name has a short note in brackets saying what it is for, and Git changes (added, modified, deleted) are marked. | OpenCode Desktop, Codex |
 | [fsdb-click-probe](fsdb-click-probe/README.md) (FSDB clock preview) | 0.2.0 | In an SSH project, click an `.fsdb` file and the side panel draws the waveform of the `probe.clk` clock signal. FSDB is a waveform file format common in chip simulation. | OpenCode Desktop, Codex Desktop |
+| [workspace-editor](opencode-file-editor/README.md) (File Editor) | 0.1.0 | Browse, search, and directly edit workspace files in the side panel with line numbers, syntax highlighting, external-change protection, and send-selection-to-chat. | OpenCode Desktop |
 
 ## Layout
 
@@ -21,6 +22,7 @@ Each plugin lives in its own folder and has its own detailed README. The per-plu
 ├── .agents/plugins/marketplace.json   Codex plugin list: hello-plugin and directory-role-manager
 ├── hello-plugin/                      Minimal template
 ├── opencode-directory-role-manager/   Directory Roles: source, tests, example and release package
+├── opencode-file-editor/              File Editor: source, tests and Desktop release package
 └── fsdb-click-probe/                  FSDB clock preview, with its own Codex plugin list
 ```
 
@@ -75,5 +77,6 @@ A tag is a name label on one commit, so you can find that version again later. E
 | `directory-role-manager-v0.2.0` | Directory Roles, OpenCode Desktop only |
 | `directory-role-manager-v0.3.0` | Directory Roles adds Codex support |
 | `fsdb-click-probe-v0.2.0` | FSDB clock preview draws the waveform |
+| `workspace-editor-v0.1.0` | First version of File Editor (OpenCode Desktop) |
 
 To get a version, run `git checkout TAG_NAME`.

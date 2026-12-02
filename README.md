@@ -13,6 +13,7 @@
 | [hello-plugin](hello-plugin/README.md) | 0.1.0 | 一个最小的模板。装上后会弹出「插件已加载」，用来照着写新插件。 | OpenCode 终端、OpenCode 桌面端、Codex |
 | [directory-role-manager](opencode-directory-role-manager/README.md)（目录说明） | 0.3.0 | 显示两层文件树。每个名字后面用括号写上它的用途，还会标出 Git 里新增、修改、删除的文件。 | OpenCode 桌面端、Codex |
 | [fsdb-click-probe](fsdb-click-probe/README.md)（FSDB 时钟预览） | 0.2.0 | 在 SSH 项目里单击 `.fsdb` 波形文件，右边就画出 `probe.clk` 时钟信号的波形。FSDB 是芯片仿真常用的一种波形文件。 | OpenCode 桌面端、Codex 桌面端 |
+| [workspace-editor](opencode-file-editor/README.md)（文件编辑） | 0.1.0 | 在右侧面板浏览、搜索并直接编辑项目文件，带行号、代码上色、外部修改防冲突提示，并可把选中代码送到对话。 | OpenCode 桌面端 |
 
 ## 目录结构
 
@@ -21,6 +22,7 @@
 ├── .agents/plugins/marketplace.json   Codex 的插件清单，列出 hello-plugin 和 directory-role-manager
 ├── hello-plugin/                      最小模板
 ├── opencode-directory-role-manager/   目录说明插件，带源码、测试、示例和安装包
+├── opencode-file-editor/              文件编辑插件，带源码、测试和桌面端安装包
 └── fsdb-click-probe/                  FSDB 时钟预览插件，有自己的 Codex 插件清单
 ```
 
@@ -75,5 +77,6 @@ codex plugin add fsdb-click-probe@fsdb-probe
 | `directory-role-manager-v0.2.0` | 目录说明只支持 OpenCode 桌面端的版本 |
 | `directory-role-manager-v0.3.0` | 目录说明加入 Codex 支持 |
 | `fsdb-click-probe-v0.2.0` | FSDB 时钟预览能画出波形 |
+| `workspace-editor-v0.1.0` | 文件编辑第一版（OpenCode 桌面端） |
 
 想拿到某个版本，运行 `git checkout 标签名`。
