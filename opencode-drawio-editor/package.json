@@ -1,0 +1,23 @@
+{
+  "name": "drawio-editor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { "./gui-experimental": "./dist/gui-experimental.cjs" },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite build --watch",
+    "test": "node --experimental-strip-types --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@opencode/client": "2.4.2",
+    "@opencode/plugin": "2.4.2",
+    "@types/node": "22.13.10",
+    "effect": "4.1.0",
+    "solid-js": "1.9.17",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vite-plugin-solid": "2.11.10"
+  }
+}
